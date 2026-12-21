@@ -1,0 +1,1666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#7c2d12" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Mahaveer Trading - Khata Register</title>
+  <style>
+    :root {
+      --primary: #7c2d12;
+      --primary-dark: #5c1f0a;
+      --udhaar: #b91c1c;
+      --udhaar-bg: #fef2f2;
+      --jama: #15803d;
+      --jama-bg: #f0fdf4;
+      --paper: #fffdf5;
+      --paper-line: #e5dec9;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --sidebar-w: 270px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .app-shell { display: flex; min-height: 100vh; }
+
+    /* Sidebar / Drawer */
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 40;
+    }
+    .sidebar-overlay.open { display: block; }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: #fff;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      z-index: 50;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+    }
+    .sidebar.open { transform: translateX(0); }
+
+    @media (min-width: 900px) {
+      .sidebar { position: sticky; top: 0; height: 100vh; transform: none; }
+      .main-wrap { flex: 1; min-width: 0; }
+      .menu-btn { display: none !important; }
+      .sidebar-overlay { display: none !important; }
+    }
+
+    .sidebar-head {
+      background: var(--primary);
+      color: #fff;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sidebar-head h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.2px; }
+    .sidebar-head .sub { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+
+    .sidebar-nav { flex: 1; overflow-y: auto; padding: 10px 8px; }
+    .nav-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 10px 10px 6px;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 10px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .nav-item:hover { background: #f8fafc; }
+    .nav-item.active { background: #ffedd5; color: var(--primary); font-weight: 700; }
+    .nav-item-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
+    .nav-item-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .nav-badge {
+      font-size: 11px;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 2px 6px;
+      border-radius: 99px;
+      font-weight: 600;
+    }
+    .nav-actions { display: flex; gap: 2px; }
+    .icon-mini {
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .icon-mini:hover { background: rgba(0,0,0,0.06); color: var(--ink); }
+
+    .sidebar-foot {
+      padding: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* Main Area */
+    .main-wrap { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-title { font-size: 17px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .topbar-actions { display: flex; align-items: center; gap: 6px; }
+
+    .btn-icon {
+      border: none;
+      background: rgba(255,255,255,0.16);
+      color: #fff;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-icon:active { background: rgba(255,255,255,0.28); }
+
+    .content { padding: 12px; max-width: 820px; width: 100%; margin: 0 auto; flex: 1; }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .sum-card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+    .sum-label { font-size: 11px; color: var(--muted); font-weight: 600; margin-bottom: 4px; }
+    .sum-val { font-size: 16px; font-weight: 800; }
+    .text-udhaar { color: var(--udhaar); }
+    .text-jama { color: var(--jama); }
+
+    /* Search & Toolbar */
+    .toolbar { display: flex; gap: 8px; margin-bottom: 12px; }
+    .search-input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--primary); }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-udhaar { background: var(--udhaar); color: #fff; }
+    .btn-jama { background: var(--jama); color: #fff; }
+    .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--border); }
+    .btn-danger { background: #fee2e2; color: #b91c1c; }
+
+    /* Customer List */
+    .cust-list { display: flex; flex-direction: column; gap: 8px; padding-bottom: 80px; }
+    .cust-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .cust-card:active { background: #f8fafc; }
+    .cust-info { flex: 1; min-width: 0; }
+    .cust-name { font-size: 15px; font-weight: 700; color: var(--ink); }
+    .cust-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .cust-bal { text-align: right; white-space: nowrap; }
+    .cust-bal-amt { font-size: 16px; font-weight: 800; }
+    .cust-bal-lbl { font-size: 11px; font-weight: 600; }
+
+    /* Ruled Bahi-Khata Ledger (Two-Column Chronological Udhaar | Jama) */
+    .ledger-header-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .ledger-head-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .ledger-cust-name { font-size: 18px; font-weight: 800; }
+    .ledger-cust-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .ledger-head-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+
+    .paper-book {
+      background: var(--paper);
+      border: 1px solid #d6cbb0;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 90px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .paper-title-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f5eedb;
+      border-bottom: 2px solid #cbbba0;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .paper-title-split > div {
+      padding: 8px 10px;
+      text-align: center;
+    }
+    .paper-title-split > div:first-child {
+      border-right: 2px solid #b5a489;
+      color: var(--udhaar);
+    }
+    .paper-title-split > div:last-child {
+      color: var(--jama);
+    }
+
+    .t-ledger-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--paper-line);
+      min-height: 50px;
+    }
+    .t-cell {
+      padding: 8px 10px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .t-cell.left { border-right: 2px solid #b5a489; }
+    .t-cell.filled { cursor: pointer; }
+    .t-cell.filled.is-jama { background: rgba(240, 253, 244, 0.72); }
+    .t-cell.filled:active { background: #fdf6e3; }
+    .t-amt {
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+    .t-note {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-top: 2px;
+      word-break: break-word;
+    }
+    .t-meta {
+      font-size: 10.5px;
+      color: #78716c;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    /* End of Hisaab Totals Footer */
+    .hisaab-footer {
+      background: #faf3e0;
+      border-top: 2px solid #b5a489;
+    }
+    .hisaab-totals-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid #cbbba0;
+    }
+    .hisaab-totals-row > div {
+      padding: 9px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+    }
+    .hisaab-totals-row > div:first-child {
+      border-right: 2px solid #b5a489;
+      color: var(--udhaar);
+    }
+    .hisaab-totals-row > div:last-child { color: var(--jama); }
+    .hisaab-final-bar {
+      padding: 11px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 15px;
+      font-weight: 800;
+      background: #f5eedb;
+    }
+
+    .photo-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      background: #e2e8f0;
+      color: #1e293b;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    /* Sticky Bottom Action Bar (Inside Ledger) */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      gap: 10px;
+      z-index: 25;
+      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
+    }
+    @media (min-width: 900px) {
+      .bottom-bar { left: var(--sidebar-w); }
+    }
+    .bottom-bar .btn { flex: 1; padding: 13px; font-size: 15px; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 14px;
+      width: 100%;
+      max-width: 440px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .modal h2 { font-size: 17px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: #475569; margin-bottom: 4px; }
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 15px;
+      background: #fff;
+    }
+    .form-control:focus { outline: none; border-color: var(--primary); }
+    .modal-actions { display: flex; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
+    .modal-actions .btn { flex: 1; }
+
+    .photo-preview-box {
+      margin-top: 8px;
+      position: relative;
+      display: inline-block;
+    }
+    .photo-preview-box img {
+      max-width: 100%;
+      max-height: 180px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .sync-status {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+      display: inline-block;
+    }
+    .sync-offline { background: #fef3c7; color: #92400e; }
+    .sync-online { background: #dcfce7; color: #166534; }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      display: none;
+    }
+    .toast.show { display: block; }
+
+    /* Print Styles (A4 Crisp Black & White) */
+    @page {
+      size: A4 portrait;
+      margin: 12mm;
+    }
+    @media print {
+      html, body {
+        width: 100%;
+        height: auto;
+        background: #fff !important;
+        color: #000 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .sidebar, .sidebar-overlay, .topbar, .bottom-bar, .toolbar, .ledger-head-actions, .modal-backdrop, .toast, .no-print {
+        display: none !important;
+      }
+      .app-shell, .main-wrap, .content {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .summary-grid { margin-bottom: 10px; }
+      .sum-card {
+        border: 1px solid #000 !important;
+        background: #fff !important;
+        color: #000 !important;
+        padding: 6px !important;
+      }
+      .cust-list { padding-bottom: 0 !important; gap: 0 !important; }
+      .cust-card {
+        border: 1px solid #000 !important;
+        border-radius: 0 !important;
+        margin-top: -1px;
+        padding: 8px 10px !important;
+        page-break-inside: avoid;
+      }
+      .ledger-header-card {
+        border: 1px solid #000 !important;
+        border-radius: 0 !important;
+        margin-bottom: 8px !important;
+      }
+      .paper-book {
+        box-shadow: none !important;
+        border: 1.5px solid #000 !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+        margin: 0 !important;
+      }
+      .paper-title-split, .hisaab-footer, .hisaab-final-bar {
+        background: #f2f2f2 !important;
+        color: #000 !important;
+      }
+      .t-ledger-row {
+        border-bottom: 1px solid #666 !important;
+        page-break-inside: avoid;
+      }
+      .t-cell.filled.is-jama { background: #fff !important; }
+      .t-cell.left, .paper-title-split > div:first-child, .hisaab-totals-row > div:first-child {
+        border-right: 1.5px solid #000 !important;
+      }
+      .text-udhaar, .text-jama, .sum-label, .ledger-cust-sub, .cust-meta, .t-meta {
+        color: #000 !important;
+      }
+      .print-only-header {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 10px;
+        border-bottom: 2px solid #000;
+        padding-bottom: 6px;
+      }
+      .photo-chip { display: none !important; }
+    }
+    .print-only-header { display: none; }
+  </style>
+</head>
+<body>
+
+<div class="app-shell">
+  <!-- Sidebar Overlay -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-head">
+      <div>
+        <h1 id="sideShopName">Mahaveer Trading</h1>
+        <div class="sub">Digital Bahi-Khata</div>
+      </div>
+      <button class="btn-icon menu-btn" onclick="toggleSidebar(false)">✕</button>
+    </div>
+
+    <div class="sidebar-nav">
+      <div class="nav-item" id="navMaster" onclick="selectView('MASTER')">
+        <div class="nav-item-main">
+          <span>📋</span>
+          <span class="nav-item-title">Master (All Tolas)</span>
+        </div>
+        <span class="nav-badge" id="masterCountBadge">0</span>
+      </div>
+
+      <div class="nav-section-label">Tolas</div>
+      <div id="tolaNavList"></div>
+
+      <div style="padding: 8px 4px;">
+        <button class="btn btn-outline" style="width:100%; font-size:13px;" onclick="openTolaModal()">+ Add New Tola</button>
+      </div>
+    </div>
+
+    <div class="sidebar-foot">
+      <div style="display:flex; justify-content:space-between; align-items:center; font-size:12px;">
+        <span>Sync:</span>
+        <span id="sidebarSyncBadge" class="sync-status sync-offline">Offline Standalone</span>
+      </div>
+      <button class="btn btn-outline" style="width:100%;" onclick="openSettingsModal()">⚙ Settings & Backup</button>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="btn-icon menu-btn" onclick="toggleSidebar(true)">☰</button>
+        <div class="topbar-title" id="topbarTitle">Mahaveer Trading</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-icon" title="Print / PDF" onclick="openPrintModal()">🖨</button>
+        <button class="btn-icon" title="Settings" onclick="openSettingsModal()">⚙</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="print-only-header" id="printHeader"></div>
+
+      <!-- LIST VIEW (MASTER / TOLA) -->
+      <div id="listView">
+        <div class="summary-grid">
+          <div class="sum-card">
+            <div class="sum-label">Total Udhaar</div>
+            <div class="sum-val text-udhaar" id="sumUdhaar">₹0</div>
+          </div>
+          <div class="sum-card">
+            <div class="sum-label">Total Jama</div>
+            <div class="sum-val text-jama" id="sumJama">₹0</div>
+          </div>
+          <div class="sum-card">
+            <div class="sum-label">Net Udhaar</div>
+            <div class="sum-val" id="sumNet">₹0</div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <input type="search" class="search-input" id="searchInput" placeholder="Search name, tola, page no..." oninput="renderListView()" />
+          <button class="btn btn-primary" onclick="openCustomerModal()">+ Customer</button>
+        </div>
+
+        <div class="cust-list" id="customerList"></div>
+      </div>
+
+      <!-- LEDGER VIEW (CUSTOMER DETAIL) -->
+      <div id="ledgerView" style="display:none;">
+        <div class="ledger-header-card">
+          <div class="ledger-head-top">
+            <div>
+              <div class="ledger-cust-name" id="ledCustName"></div>
+              <div class="ledger-cust-sub" id="ledCustSub"></div>
+            </div>
+            <div style="text-align:right;">
+              <div id="ledCustBal" style="font-size:20px; font-weight:800;"></div>
+              <div id="ledCustBalLbl" style="font-size:11px; font-weight:700;"></div>
+            </div>
+          </div>
+          <div class="ledger-head-actions no-print">
+            <button class="btn btn-outline" style="padding:7px 10px; font-size:12px;" onclick="backToList()">← Back</button>
+            <button class="btn btn-outline" style="padding:7px 10px; font-size:12px;" onclick="openCustomerModal(state.activeCustomerId)">✎ Edit Customer</button>
+            <button class="btn btn-danger" style="padding:7px 10px; font-size:12px;" onclick="deleteCustomer(state.activeCustomerId)">🗑 Delete Customer</button>
+          </div>
+        </div>
+
+        <div class="paper-book">
+          <div class="paper-title-split">
+            <div>UDHAAR (Diya)</div>
+            <div>JAMA (Liya)</div>
+          </div>
+          <div id="ledgerRows"></div>
+          <div id="ledgerFooter"></div>
+        </div>
+
+        <div class="bottom-bar no-print">
+          <button class="btn btn-udhaar" onclick="openEntryModal('udhaar')">+ UDHAAR (Diya)</button>
+          <button class="btn btn-jama" onclick="openEntryModal('jama')">+ JAMA (Liya)</button>
+        </div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- MODAL: TOLA -->
+<div class="modal-backdrop" id="tolaModal">
+  <div class="modal">
+    <h2>
+      <span id="tolaModalTitle">Add Tola</span>
+      <button class="icon-mini" onclick="closeModal('tolaModal')">✕</button>
+    </h2>
+    <input type="hidden" id="editTolaId" />
+    <div class="form-group">
+      <label>Tola Name</label>
+      <input type="text" class="form-control" id="tolaNameInput" placeholder="e.g. Uttar Tola (Madhya)" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('tolaModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveTola()">Save Tola</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: CUSTOMER -->
+<div class="modal-backdrop" id="customerModal">
+  <div class="modal">
+    <h2>
+      <span id="custModalTitle">Add Customer</span>
+      <button class="icon-mini" onclick="closeModal('customerModal')">✕</button>
+    </h2>
+    <input type="hidden" id="editCustId" />
+    <div class="form-group">
+      <label>Customer Name *</label>
+      <input type="text" class="form-control" id="custNameInput" placeholder="e.g. Ram (Manjeet)" />
+    </div>
+    <div class="form-group">
+      <label>Tola *</label>
+      <select class="form-control" id="custTolaSelect"></select>
+    </div>
+    <div class="form-group">
+      <label>Mobile Number (Optional)</label>
+      <input type="tel" class="form-control" id="custPhoneInput" placeholder="e.g. 9876543210" />
+    </div>
+    <div class="form-group">
+      <label>Old Register Page No. (Optional)</label>
+      <input type="text" class="form-control" id="custPageInput" placeholder="e.g. 183" />
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeModal('customerModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveCustomer()">Save Customer</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: ENTRY (ADD / EDIT / DELETE) -->
+<div class="modal-backdrop" id="entryModal">
+  <div class="modal">
+    <h2>
+      <span id="entryModalTitle">Add Entry</span>
+      <button class="icon-mini" onclick="closeModal('entryModal')">✕</button>
+    </h2>
+    <input type="hidden" id="editEntryId" />
+    <div class="form-group">
+      <label>Type</label>
+      <select class="form-control" id="entryTypeSelect">
+        <option value="udhaar">Udhaar (Diya / Red)</option>
+        <option value="jama">Jama (Liya / Green)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Amount (₹) *</label>
+      <input type="number" step="0.01" class="form-control" id="entryAmountInput" placeholder="e.g. 2390" />
+    </div>
+    <div class="form-group">
+      <label>Item / Note</label>
+      <input type="text" class="form-control" id="entryNoteInput" placeholder="e.g. Refined-1, Chini-1" />
+    </div>
+    <div class="form-group">
+      <label>Date</label>
+      <input type="date" class="form-control" id="entryDateInput" />
+    </div>
+    <div class="form-group">
+      <label>Photo Proof (Optional — Auto-saves to Google Drive when synced)</label>
+      <div style="display:flex; gap:8px;">
+        <label class="btn btn-outline" style="flex:1; font-size:13px; cursor:pointer;">
+          📷 Camera se Photo Lo
+          <input type="file" accept="image/*" capture="environment" style="display:none;" onchange="handlePhotoUpload(event)" />
+        </label>
+        <label class="btn btn-outline" style="flex:1; font-size:13px; cursor:pointer;">
+          🖼 Gallery
+          <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
+        </label>
+      </div>
+      <div id="entryPhotoPreview" class="photo-preview-box" style="display:none;">
+        <img id="entryPhotoImg" src="" alt="Proof" />
+        <button type="button" class="btn btn-danger" style="padding:4px 8px; font-size:11px; margin-top:4px; display:block;" onclick="clearEntryPhoto()">Remove Photo</button>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-danger" id="btnDeleteEntry" style="display:none;" onclick="deleteCurrentEntry()">🗑 Delete</button>
+      <button class="btn btn-outline" onclick="closeModal('entryModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveEntry()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: FULL PHOTO VIEW -->
+<div class="modal-backdrop" id="photoModal" onclick="closeModal('photoModal')">
+  <div class="modal" style="max-width:520px; text-align:center;" onclick="event.stopPropagation()">
+    <h2><span>Photo Proof</span><button class="icon-mini" onclick="closeModal('photoModal')">✕</button></h2>
+    <img id="fullPhotoImg" src="" style="max-width:100%; border-radius:8px;" />
+  </div>
+</div>
+
+<!-- MODAL: PRINT / PDF EXPORT -->
+<div class="modal-backdrop" id="printModal" onclick="closeModal('printModal')">
+  <div class="modal" style="max-width:380px;" onclick="event.stopPropagation()">
+    <h2>
+      <span>A4 Print / Save PDF</span>
+      <button class="icon-mini" onclick="closeModal('printModal')">✕</button>
+    </h2>
+    <p style="font-size:13px; color:var(--muted); line-height:1.45; margin-bottom:12px;">
+      In <b>Google Chrome</b> (or Netlify), tap <b>Print / Save as PDF</b>. If you are inside <b>Acode preview</b> where printing is blocked, use <b>Download Printable A4 Page</b> and open it in Chrome.
+    </p>
+    <div style="display:flex; flex-direction:column; gap:8px;">
+      <button class="btn btn-primary" onclick="triggerDirectPrint()">🖨 Print / Save as PDF</button>
+      <button class="btn btn-outline" onclick="downloadPrintableA4()">⬇ Download Printable A4 Page (.html)</button>
+      <button class="btn btn-outline" onclick="closeModal('printModal')">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: SETTINGS & SYNC -->
+<div class="modal-backdrop" id="settingsModal">
+  <div class="modal">
+    <h2>
+      <span>Settings, Backup & Sync</span>
+      <button class="icon-mini" onclick="closeModal('settingsModal')">✕</button>
+    </h2>
+
+    <div class="form-group">
+      <label>Shop / App Name</label>
+      <div style="display:flex; gap:8px;">
+        <input type="text" class="form-control" id="settingShopName" />
+        <button class="btn btn-primary" onclick="saveShopName()">Save</button>
+      </div>
+    </div>
+
+    <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+
+    <div class="form-group">
+      <label>Offline Backup (.json)</label>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" style="flex:1;" onclick="exportBackup()">⬇ Export (.json)</button>
+        <label class="btn btn-outline" style="flex:1; cursor:pointer;">
+          ⬆ Import (.json)
+          <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
+        </label>
+      </div>
+      <div style="font-size:11px; color:var(--muted); margin-top:4px;" id="storageInfo"></div>
+    </div>
+
+    <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+
+    <div class="form-group">
+      <label>Google Apps Script Web App URL (Permanent Sync + Drive Photos)</label>
+      <input type="url" class="form-control" id="settingSyncUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button class="btn btn-primary" style="flex:1; font-size:13px;" onclick="saveAndSync()">Save & Sync Now</button>
+        <button class="btn btn-outline" style="flex:1; font-size:13px;" onclick="pullFromSheet()">Pull Latest</button>
+      </div>
+      <button class="btn btn-outline" style="width:100%; margin-top:8px; font-size:13px;" onclick="copyAppsScriptCode()">📋 Copy Ready Apps Script Code (Drive Photos)</button>
+    </div>
+
+    <hr style="border:none; border-top:1px solid var(--border); margin:12px 0;" />
+
+    <button class="btn btn-danger" style="width:100%; font-size:13px;" onclick="resetAllData()">Reset All Data</button>
+  </div>
+</div>
+
+<!-- MODAL: CUSTOM CONFIRM -->
+<div class="modal-backdrop" id="confirmModal" style="z-index: 150;" onclick="resolveConfirm(false)">
+  <div class="modal" style="max-width:360px;" onclick="event.stopPropagation()">
+    <h2>
+      <span id="confirmTitle">Confirm Delete</span>
+      <button class="icon-mini" onclick="resolveConfirm(false)">✕</button>
+    </h2>
+    <p id="confirmMessage" style="font-size:14.5px; color:var(--ink); line-height:1.45; margin-bottom:14px;"></p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="resolveConfirm(false)">Cancel</button>
+      <button class="btn btn-udhaar" id="confirmOkBtn" onclick="resolveConfirm(true)">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  const STORAGE_KEY = 'mahaveer_trading_khata_v2';
+
+  const DEFAULT_DATA = {
+    shopName: 'Mahaveer Trading',
+    syncUrl: '',
+    tolas: [
+      { id: 't1', name: 'Uttar Tola (Madhya)' },
+      { id: 't2', name: 'Dakshin Tola' },
+      { id: 't3', name: 'Paschim Tola' }
+    ],
+    customers: [
+      {
+        id: 'c1',
+        tolaId: 't1',
+        name: 'Ram (Manjeet)',
+        phone: '',
+        pageNo: '183',
+        entries: [
+          { id: 'e1', type: 'udhaar', amount: 15804, note: 'Pichhla Udhaar', date: '2026-05-10', photo: '' },
+          { id: 'e2', type: 'udhaar', amount: 2390, note: 'Maida-1 (Manjeet)', date: '2026-05-10', photo: '' },
+          { id: 'e3', type: 'udhaar', amount: 360, note: 'Gandhinagar-2', date: '2026-05-11', photo: '' },
+          { id: 'e4', type: 'udhaar', amount: 2200, note: 'Refined-1', date: '2026-05-14', photo: '' },
+          { id: 'e5', type: 'udhaar', amount: 2400, note: 'Chini-1 (Manjeet)', date: '2026-05-15', photo: '' },
+          { id: 'e6', type: 'udhaar', amount: 545, note: 'Samaan', date: '2026-05-16', photo: '' },
+          { id: 'e7', type: 'jama', amount: 10000, note: 'Jama (Nagad)', date: '2026-05-18', photo: '' }
+        ]
+      },
+      {
+        id: 'c2',
+        tolaId: 't1',
+        name: 'Mohan Yadav',
+        phone: '',
+        pageNo: '183',
+        entries: [
+          { id: 'e8', type: 'udhaar', amount: 4200, note: 'Urea & DAP', date: '2026-05-12', photo: '' }
+        ]
+      },
+      {
+        id: 'c3',
+        tolaId: 't1',
+        name: 'Dhirendra Yadav',
+        phone: '',
+        pageNo: '184',
+        entries: [
+          { id: 'e9', type: 'udhaar', amount: 1800, note: 'Khad', date: '2026-05-14', photo: '' },
+          { id: 'e10', type: 'jama', amount: 2000, note: 'Advance Jama', date: '2026-05-19', photo: '' }
+        ]
+      },
+      {
+        id: 'c4',
+        tolaId: 't2',
+        name: 'Ganesh Kumar',
+        phone: '',
+        pageNo: '190',
+        entries: [
+          { id: 'e11', type: 'udhaar', amount: 3150, note: 'Tel-1, Chini-1', date: '2026-05-17', photo: '' }
+        ]
+      }
+    ]
+  };
+
+  let db = loadData();
+  let state = {
+    view: 'MASTER',
+    activeTolaId: null,
+    activeCustomerId: null,
+    tempPhoto: ''
+  };
+  let confirmCallback = null;
+
+  function showConfirm(message, onYes, title = 'Confirm Delete', btnLabel = 'Delete') {
+    document.getElementById('confirmTitle').textContent = title;
+    document.getElementById('confirmMessage').textContent = message;
+    document.getElementById('confirmOkBtn').textContent = btnLabel;
+    confirmCallback = onYes;
+    openModal('confirmModal');
+  }
+
+  function resolveConfirm(ok) {
+    const cb = confirmCallback;
+    confirmCallback = null;
+    closeModal('confirmModal');
+    if (ok && typeof cb === 'function') cb();
+  }
+
+  function uid(prefix) {
+    return prefix + '_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+  }
+
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return JSON.parse(JSON.stringify(DEFAULT_DATA));
+  }
+
+  function saveData(skipPush = false) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    } catch (e) {
+      showToast('Storage full! Remove old photos or export backup.');
+    }
+    if (!skipPush && db.syncUrl) {
+      pushToSheet(true);
+    }
+  }
+
+  function formatINR(num) {
+    return Number(num || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function toggleSidebar(open) {
+    document.getElementById('sidebar').classList.toggle('open', open);
+    document.getElementById('sidebarOverlay').classList.toggle('open', open);
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  function calcCustomerBalance(cust) {
+    let udhaar = 0, jama = 0;
+    (cust.entries || []).forEach(e => {
+      if (e.type === 'udhaar') udhaar += Number(e.amount || 0);
+      else jama += Number(e.amount || 0);
+    });
+    return { udhaar, jama, net: udhaar - jama };
+  }
+
+  function renderAll() {
+    document.title = db.shopName + ' - Khata Register';
+    document.getElementById('sideShopName').textContent = db.shopName;
+
+    const badge = document.getElementById('sidebarSyncBadge');
+    if (db.syncUrl) {
+      badge.textContent = 'Sheet Linked';
+      badge.className = 'sync-status sync-online';
+    } else {
+      badge.textContent = 'Offline Standalone';
+      badge.className = 'sync-status sync-offline';
+    }
+
+    renderSidebar();
+    if (state.view === 'LEDGER' && state.activeCustomerId) {
+      renderLedgerView();
+    } else {
+      renderListView();
+    }
+  }
+
+  function renderSidebar() {
+    document.getElementById('masterCountBadge').textContent = db.customers.length;
+    document.getElementById('navMaster').classList.toggle('active', state.view === 'MASTER');
+
+    const list = document.getElementById('tolaNavList');
+    list.innerHTML = '';
+    db.tolas.forEach(t => {
+      const count = db.customers.filter(c => c.tolaId === t.id).length;
+      const div = document.createElement('div');
+      div.className = 'nav-item' + (state.view === 'TOLA' && state.activeTolaId === t.id ? ' active' : '');
+      div.innerHTML = `
+        <div class="nav-item-main" onclick="selectView('TOLA', '${t.id}')">
+          <span>🏘</span>
+          <span class="nav-item-title">${escapeHtml(t.name)}</span>
+        </div>
+        <div class="nav-actions">
+          <span class="nav-badge">${count}</span>
+          <button class="icon-mini" title="Edit Tola" onclick="event.stopPropagation(); openTolaModal('${t.id}')">✎</button>
+          <button class="icon-mini" title="Delete Tola" onclick="event.stopPropagation(); deleteTola('${t.id}')">🗑</button>
+        </div>
+      `;
+      list.appendChild(div);
+    });
+  }
+
+  function selectView(view, id = null) {
+    state.view = view;
+    if (view === 'MASTER') {
+      state.activeTolaId = null;
+      state.activeCustomerId = null;
+    } else if (view === 'TOLA') {
+      state.activeTolaId = id;
+      state.activeCustomerId = null;
+    } else if (view === 'LEDGER') {
+      state.activeCustomerId = id;
+    }
+    toggleSidebar(false);
+    renderAll();
+  }
+
+  function backToList() {
+    if (state.activeTolaId) selectView('TOLA', state.activeTolaId);
+    else selectView('MASTER');
+  }
+
+  function renderListView() {
+    document.getElementById('listView').style.display = 'block';
+    document.getElementById('ledgerView').style.display = 'none';
+
+    const tola = db.tolas.find(t => t.id === state.activeTolaId);
+    document.getElementById('topbarTitle').textContent = (state.view === 'TOLA' && tola) ? tola.name : db.shopName;
+    document.getElementById('printHeader').innerHTML = `<h2>${escapeHtml(db.shopName)}</h2><div>${state.view === 'TOLA' && tola ? escapeHtml(tola.name) : 'Master Register (All Tolas)'}</div>`;
+
+    const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
+    let customers = db.customers.slice();
+    if (state.view === 'TOLA' && state.activeTolaId) {
+      customers = customers.filter(c => c.tolaId === state.activeTolaId);
+    }
+
+    let totalUdhaar = 0, totalJama = 0;
+    customers.forEach(c => {
+      const b = calcCustomerBalance(c);
+      totalUdhaar += b.udhaar;
+      totalJama += b.jama;
+    });
+    const net = totalUdhaar - totalJama;
+    document.getElementById('sumUdhaar').textContent = '₹' + formatINR(totalUdhaar);
+    document.getElementById('sumJama').textContent = '₹' + formatINR(totalJama);
+    const sumNetEl = document.getElementById('sumNet');
+    sumNetEl.textContent = '₹' + formatINR(Math.abs(net)) + (net < 0 ? ' (Jama)' : '');
+    sumNetEl.className = 'sum-val ' + (net > 0 ? 'text-udhaar' : net < 0 ? 'text-jama' : '');
+
+    if (q) {
+      customers = customers.filter(c => {
+        const tName = (db.tolas.find(t => t.id === c.tolaId)?.name || '').toLowerCase();
+        return c.name.toLowerCase().includes(q) || tName.includes(q) || (c.pageNo || '').toLowerCase().includes(q);
+      });
+    }
+
+    const listEl = document.getElementById('customerList');
+    if (customers.length === 0) {
+      listEl.innerHTML = `<div class="empty-state">No customers found. Tap <b>+ Customer</b> to add one.</div>`;
+      return;
+    }
+
+    listEl.innerHTML = '';
+    customers.forEach(c => {
+      const tName = db.tolas.find(t => t.id === c.tolaId)?.name || 'Unknown Tola';
+      const b = calcCustomerBalance(c);
+      const card = document.createElement('div');
+      card.className = 'cust-card';
+      card.onclick = () => selectView('LEDGER', c.id);
+      card.innerHTML = `
+        <div class="cust-info">
+          <div class="cust-name">${escapeHtml(c.name)}</div>
+          <div class="cust-meta">${escapeHtml(tName)}${c.pageNo ? ' • Page ' + escapeHtml(c.pageNo) : ''}</div>
+        </div>
+        <div class="cust-bal">
+          <div class="cust-bal-amt ${b.net > 0 ? 'text-udhaar' : b.net < 0 ? 'text-jama' : ''}">₹${formatINR(Math.abs(b.net))}</div>
+          <div class="cust-bal-lbl ${b.net > 0 ? 'text-udhaar' : b.net < 0 ? 'text-jama' : ''}">${b.net > 0 ? 'Udhaar' : b.net < 0 ? 'Jama' : 'Settled'}</div>
+        </div>
+      `;
+      listEl.appendChild(card);
+    });
+  }
+
+  function renderLedgerView() {
+    const cust = db.customers.find(c => c.id === state.activeCustomerId);
+    if (!cust) { backToList(); return; }
+
+    document.getElementById('listView').style.display = 'none';
+    document.getElementById('ledgerView').style.display = 'block';
+
+    const tName = db.tolas.find(t => t.id === cust.tolaId)?.name || '';
+    document.getElementById('topbarTitle').textContent = cust.name;
+    document.getElementById('ledCustName').textContent = cust.name;
+    document.getElementById('ledCustSub').textContent = tName + (cust.pageNo ? ' • Old Page: ' + cust.pageNo : '') + (cust.phone ? ' • 📞 ' + cust.phone : '');
+    document.getElementById('printHeader').innerHTML = `<h2>${escapeHtml(db.shopName)}</h2><div>${escapeHtml(cust.name)} (${escapeHtml(tName)})${cust.pageNo ? ' | Page ' + escapeHtml(cust.pageNo) : ''}</div>`;
+
+    const b = calcCustomerBalance(cust);
+    const balEl = document.getElementById('ledCustBal');
+    const lblEl = document.getElementById('ledCustBalLbl');
+    balEl.textContent = '₹' + formatINR(Math.abs(b.net));
+    balEl.className = b.net > 0 ? 'text-udhaar' : b.net < 0 ? 'text-jama' : '';
+    lblEl.textContent = b.net > 0 ? 'Total Udhaar' : b.net < 0 ? 'Advance Jama' : 'Settled';
+    lblEl.className = b.net > 0 ? 'text-udhaar' : b.net < 0 ? 'text-jama' : '';
+
+    const rowsEl = document.getElementById('ledgerRows');
+    const footerEl = document.getElementById('ledgerFooter');
+    const entries = (cust.entries || []).slice().sort((x, y) => (x.date || '').localeCompare(y.date || ''));
+
+    if (entries.length === 0) {
+      rowsEl.innerHTML = `<div class="empty-state">No entries yet. Use the red or green button below.</div>`;
+      footerEl.innerHTML = '';
+      return;
+    }
+
+    rowsEl.innerHTML = '';
+    entries.forEach(e => {
+      const amt = Number(e.amount || 0);
+      const isJama = e.type === 'jama';
+
+      const cellHtml = `
+        <div class="t-amt ${isJama ? 'text-jama' : 'text-udhaar'}">₹${formatINR(amt)}</div>
+        <div class="t-note">${escapeHtml(e.note || (isJama ? 'Jama' : 'Udhaar'))}</div>
+        <div class="t-meta">
+          <span>${formatDateIN(e.date)}</span>
+          ${e.photo ? `<span class="photo-chip" onclick="event.stopPropagation(); viewFullPhoto('${e.id}')">📷 Photo</span>` : ''}
+        </div>
+      `;
+
+      const row = document.createElement('div');
+      row.className = 't-ledger-row';
+
+      if (!isJama) {
+        row.innerHTML = `
+          <div class="t-cell left filled" onclick="openEntryModal('udhaar', '${e.id}')">${cellHtml}</div>
+          <div class="t-cell"></div>
+        `;
+      } else {
+        row.innerHTML = `
+          <div class="t-cell left"></div>
+          <div class="t-cell filled is-jama" onclick="openEntryModal('jama', '${e.id}')">${cellHtml}</div>
+        `;
+      }
+      rowsEl.appendChild(row);
+    });
+
+    const netClass = b.net > 0 ? 'text-udhaar' : b.net < 0 ? 'text-jama' : '';
+    const netLabel = b.net > 0 ? 'Baki / Total Owned (Udhaar)' : b.net < 0 ? 'Advance Jama' : 'Hisab Clear (0)';
+    footerEl.innerHTML = `
+      <div class="hisaab-footer">
+        <div class="hisaab-totals-row">
+          <div><span>Total Udhaar</span><span>₹${formatINR(b.udhaar)}</span></div>
+          <div><span>Total Jama</span><span>₹${formatINR(b.jama)}</span></div>
+        </div>
+        <div class="hisaab-final-bar">
+          <span>${netLabel}</span>
+          <span class="${netClass}">₹${formatINR(Math.abs(b.net))}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  function formatDateIN(iso) {
+    if (!iso) return '';
+    const p = iso.split('-');
+    if (p.length !== 3) return iso;
+    return `${p[2]}/${p[1]}/${p[0].slice(2)}`;
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+  }
+
+  /* ---- PRINT / A4 PDF EXPORT ---- */
+  function openPrintModal() { openModal('printModal'); }
+
+  function triggerDirectPrint() {
+    closeModal('printModal');
+    setTimeout(() => {
+      try { window.print(); }
+      catch (e) { showToast('Printing not supported here. Use Download A4 Page.'); }
+    }, 150);
+  }
+
+  function downloadPrintableA4() {
+    closeModal('printModal');
+    const isLedger = state.view === 'LEDGER' && state.activeCustomerId;
+    const title = isLedger
+      ? (db.customers.find(c => c.id === state.activeCustomerId)?.name || 'Ledger')
+      : (state.view === 'TOLA' ? (db.tolas.find(t => t.id === state.activeTolaId)?.name || 'Tola') : 'Master Register');
+
+    let bodyHtml = '';
+    if (isLedger) {
+      const cust = db.customers.find(c => c.id === state.activeCustomerId);
+      const tName = db.tolas.find(t => t.id === cust.tolaId)?.name || '';
+      const b = calcCustomerBalance(cust);
+      const entries = (cust.entries || []).slice().sort((x, y) => (x.date || '').localeCompare(y.date || ''));
+      const rows = entries.map(e => {
+        const amt = formatINR(e.amount);
+        const info = `<strong>₹${amt}</strong><br>${escapeHtml(e.note || (e.type === 'jama' ? 'Jama' : 'Udhaar'))}<br><small>${formatDateIN(e.date)}</small>`;
+        return e.type === 'jama' ? `<tr><td></td><td>${info}</td></tr>` : `<tr><td>${info}</td><td></td></tr>`;
+      }).join('');
+      bodyHtml = `
+        <div class="head"><h2>${escapeHtml(db.shopName)}</h2><div>${escapeHtml(cust.name)} (${escapeHtml(tName)})${cust.pageNo ? ' | Page ' + escapeHtml(cust.pageNo) : ''}</div></div>
+        <table>
+          <thead><tr><th>UDHAAR (Diya)</th><th>JAMA (Liya)</th></tr></thead>
+          <tbody>${rows || '<tr><td colspan="2" style="text-align:center;">No entries</td></tr>'}</tbody>
+          <tfoot>
+            <tr><th>Total Udhaar: ₹${formatINR(b.udhaar)}</th><th>Total Jama: ₹${formatINR(b.jama)}</th></tr>
+            <tr><th colspan="2" style="text-align:center; font-size:15px;">${b.net > 0 ? 'Baki / Total Owned (Udhaar)' : b.net < 0 ? 'Advance Jama' : 'Hisab Clear'}: ₹${formatINR(Math.abs(b.net))}</th></tr>
+          </tfoot>
+        </table>`;
+    } else {
+      let list = db.customers.slice();
+      if (state.view === 'TOLA' && state.activeTolaId) list = list.filter(c => c.tolaId === state.activeTolaId);
+      let totU = 0, totJ = 0;
+      const rows = list.map((c, i) => {
+        const b = calcCustomerBalance(c);
+        totU += b.udhaar; totJ += b.jama;
+        const tName = db.tolas.find(t => t.id === c.tolaId)?.name || '';
+        return `<tr><td>${i + 1}</td><td>${escapeHtml(c.name)}</td><td>${escapeHtml(tName)}</td><td>${escapeHtml(c.pageNo || '')}</td><td style="text-align:right;">₹${formatINR(b.udhaar)}</td><td style="text-align:right;">₹${formatINR(b.jama)}</td><td style="text-align:right;"><strong>₹${formatINR(Math.abs(b.net))}</strong> ${b.net > 0 ? 'Udhaar' : b.net < 0 ? 'Jama' : ''}</td></tr>`;
+      }).join('');
+      const net = totU - totJ;
+      bodyHtml = `
+        <div class="head"><h2>${escapeHtml(db.shopName)}</h2><div>${escapeHtml(title)} • Printed: ${todayISO()}</div></div>
+        <table>
+          <thead><tr><th>#</th><th>Name</th><th>Tola</th><th>Page</th><th>Total Udhaar</th><th>Total Jama</th><th>Balance</th></tr></thead>
+          <tbody>${rows || '<tr><td colspan="7" style="text-align:center;">No customers</td></tr>'}</tbody>
+          <tfoot>
+            <tr><th colspan="4">TOTAL</th><th style="text-align:right;">₹${formatINR(totU)}</th><th style="text-align:right;">₹${formatINR(totJ)}</th><th style="text-align:right;">₹${formatINR(Math.abs(net))} ${net > 0 ? 'Udhaar' : net < 0 ? 'Jama' : ''}</th></tr>
+          </tfoot>
+        </table>`;
+    }
+
+    const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(title)} - A4 Print</title>
+    <style>
+      @page { size: A4 portrait; margin: 12mm; }
+      body { font-family: Arial, sans-serif; color: #000; background: #fff; margin: 0; padding: 12px; }
+      .head { text-align: center; border-bottom: 2px solid #000; padding-bottom: 6px; margin-bottom: 12px; }
+      .head h2 { margin: 0 0 4px; }
+      table { width: 100%; border-collapse: collapse; font-size: 13px; }
+      th, td { border: 1px solid #000; padding: 7px 8px; vertical-align: top; }
+      thead th { background: #eee; }
+      tfoot th { background: #f5f5f5; }
+      .bar { text-align: center; margin-bottom: 12px; }
+      .bar button { padding: 10px 18px; font-size: 15px; font-weight: bold; cursor: pointer; }
+      @media print { .bar { display: none; } body { padding: 0; } }
+    </style></head><body>
+    <div class="bar"><button onclick="window.print()">🖨 Print / Save as PDF</button></div>
+    ${bodyHtml}
+    </body></html>`;
+
+    const blob = new Blob([html], { type: 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-A4-${todayISO()}.html`;
+    a.click();
+    showToast('A4 page downloaded! Open in Chrome to Print/PDF.');
+  }
+
+  /* ---- TOLA CRUD ---- */
+  function openTolaModal(id = null) {
+    document.getElementById('editTolaId').value = id || '';
+    const t = db.tolas.find(x => x.id === id);
+    document.getElementById('tolaModalTitle').textContent = t ? 'Edit Tola Name' : 'Add New Tola';
+    document.getElementById('tolaNameInput').value = t ? t.name : '';
+    openModal('tolaModal');
+  }
+
+  function saveTola() {
+    const id = document.getElementById('editTolaId').value;
+    const name = document.getElementById('tolaNameInput').value.trim();
+    if (!name) return showToast('Please enter Tola name');
+
+    if (id) {
+      const t = db.tolas.find(x => x.id === id);
+      if (t) t.name = name;
+      showToast('Tola updated');
+    } else {
+      db.tolas.push({ id: uid('t'), name });
+      showToast('Tola added');
+    }
+    saveData();
+    closeModal('tolaModal');
+    renderAll();
+  }
+
+  function deleteTola(id) {
+    const t = db.tolas.find(x => x.id === id);
+    if (!t) return;
+    const linked = db.customers.filter(c => c.tolaId === id).length;
+    const msg = linked > 0
+      ? `Delete "${t.name}" and its ${linked} customer(s)? This cannot be undone.`
+      : `Delete "${t.name}"?`;
+    showConfirm(msg, () => {
+      db.tolas = db.tolas.filter(x => x.id !== id);
+      db.customers = db.customers.filter(c => c.tolaId !== id);
+      if (state.activeTolaId === id) {
+        state.view = 'MASTER';
+        state.activeTolaId = null;
+        state.activeCustomerId = null;
+      }
+      saveData();
+      showToast('Tola deleted');
+      renderAll();
+    });
+  }
+
+  /* ---- CUSTOMER CRUD ---- */
+  function openCustomerModal(id = null) {
+    if (db.tolas.length === 0) {
+      showToast('Please add a Tola first');
+      openTolaModal();
+      return;
+    }
+    const sel = document.getElementById('custTolaSelect');
+    sel.innerHTML = db.tolas.map(t => `<option value="${t.id}">${escapeHtml(t.name)}</option>`).join('');
+
+    const c = db.customers.find(x => x.id === id);
+    document.getElementById('editCustId').value = id || '';
+    document.getElementById('custModalTitle').textContent = c ? 'Edit Customer' : 'Add Customer';
+    document.getElementById('custNameInput').value = c ? c.name : '';
+    document.getElementById('custPhoneInput').value = c ? (c.phone || '') : '';
+    document.getElementById('custPageInput').value = c ? (c.pageNo || '') : '';
+    sel.value = c ? c.tolaId : (state.activeTolaId || db.tolas[0].id);
+    openModal('customerModal');
+  }
+
+  function saveCustomer() {
+    const id = document.getElementById('editCustId').value;
+    const name = document.getElementById('custNameInput').value.trim();
+    const tolaId = document.getElementById('custTolaSelect').value;
+    const phone = document.getElementById('custPhoneInput').value.trim();
+    const pageNo = document.getElementById('custPageInput').value.trim();
+    if (!name) return showToast('Please enter customer name');
+
+    if (id) {
+      const c = db.customers.find(x => x.id === id);
+      if (c) { c.name = name; c.tolaId = tolaId; c.phone = phone; c.pageNo = pageNo; }
+      showToast('Customer updated');
+    } else {
+      db.customers.unshift({ id: uid('c'), tolaId, name, phone, pageNo, entries: [] });
+      showToast('Customer added');
+    }
+    saveData();
+    closeModal('customerModal');
+    renderAll();
+  }
+
+  function deleteCustomer(id) {
+    const c = db.customers.find(x => x.id === id);
+    if (!c) return;
+    showConfirm(`Delete "${c.name}" and all their entries permanently?`, () => {
+      db.customers = db.customers.filter(x => x.id !== id);
+      state.activeCustomerId = null;
+      state.view = state.activeTolaId ? 'TOLA' : 'MASTER';
+      saveData();
+      showToast('Customer deleted');
+      renderAll();
+    });
+  }
+
+  /* ---- ENTRY CRUD ---- */
+  function openEntryModal(defaultType = 'udhaar', entryId = null) {
+    const cust = db.customers.find(c => c.id === state.activeCustomerId);
+    if (!cust) return;
+    const e = (cust.entries || []).find(x => x.id === entryId);
+
+    document.getElementById('editEntryId').value = entryId || '';
+    document.getElementById('entryModalTitle').textContent = e ? 'Edit Entry' : (defaultType === 'jama' ? 'Add Jama (Liya)' : 'Add Udhaar (Diya)');
+    document.getElementById('entryTypeSelect').value = e ? e.type : defaultType;
+    document.getElementById('entryAmountInput').value = e ? e.amount : '';
+    document.getElementById('entryNoteInput').value = e ? (e.note || '') : '';
+    document.getElementById('entryDateInput').value = e ? (e.date || todayISO()) : todayISO();
+    document.getElementById('btnDeleteEntry').style.display = e ? 'inline-flex' : 'none';
+
+    state.tempPhoto = e ? (e.photo || '') : '';
+    updatePhotoPreview();
+    openModal('entryModal');
+  }
+
+  function todayISO() {
+    const d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function handlePhotoUpload(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const maxW = 720;
+        const scale = img.width > maxW ? maxW / img.width : 1;
+        canvas.width = img.width * scale;
+        canvas.height = img.height * scale;
+        canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+        state.tempPhoto = canvas.toDataURL('image/jpeg', 0.6);
+        updatePhotoPreview();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function updatePhotoPreview() {
+    const box = document.getElementById('entryPhotoPreview');
+    if (state.tempPhoto) {
+      document.getElementById('entryPhotoImg').src = state.tempPhoto;
+      box.style.display = 'inline-block';
+    } else {
+      box.style.display = 'none';
+    }
+  }
+
+  function clearEntryPhoto() {
+    state.tempPhoto = '';
+    updatePhotoPreview();
+  }
+
+  function viewFullPhoto(entryId) {
+    const cust = db.customers.find(c => c.id === state.activeCustomerId);
+    const e = cust?.entries?.find(x => x.id === entryId);
+    if (!e || !e.photo) return;
+    document.getElementById('fullPhotoImg').src = e.photo;
+    openModal('photoModal');
+  }
+
+  function saveEntry() {
+    const cust = db.customers.find(c => c.id === state.activeCustomerId);
+    if (!cust) return;
+    const id = document.getElementById('editEntryId').value;
+    const type = document.getElementById('entryTypeSelect').value;
+    const amount = parseFloat(document.getElementById('entryAmountInput').value);
+    const note = document.getElementById('entryNoteInput').value.trim();
+    const date = document.getElementById('entryDateInput').value || todayISO();
+
+    if (isNaN(amount) || amount <= 0) return showToast('Enter a valid amount');
+
+    if (id) {
+      const e = cust.entries.find(x => x.id === id);
+      if (e) { e.type = type; e.amount = amount; e.note = note; e.date = date; e.photo = state.tempPhoto; }
+      showToast('Entry updated');
+    } else {
+      cust.entries.push({ id: uid('e'), type, amount, note, date, photo: state.tempPhoto });
+      showToast('Entry saved');
+    }
+    saveData();
+    closeModal('entryModal');
+    renderAll();
+  }
+
+  function deleteCurrentEntry() {
+    const id = document.getElementById('editEntryId').value;
+    const cust = db.customers.find(c => c.id === state.activeCustomerId);
+    if (!cust || !id) return;
+    showConfirm('Delete this entry?', () => {
+      cust.entries = cust.entries.filter(x => x.id !== id);
+      saveData();
+      closeModal('entryModal');
+      showToast('Entry deleted');
+      renderAll();
+    });
+  }
+
+  /* ---- SETTINGS, BACKUP & SYNC ---- */
+  function openSettingsModal() {
+    document.getElementById('settingShopName').value = db.shopName;
+    document.getElementById('settingSyncUrl').value = db.syncUrl || '';
+    const kb = (JSON.stringify(db).length / 1024).toFixed(1);
+    document.getElementById('storageInfo').textContent = `Local storage used: ~${kb} KB`;
+    openModal('settingsModal');
+  }
+
+  function saveShopName() {
+    const name = document.getElementById('settingShopName').value.trim();
+    if (!name) return showToast('Shop name cannot be empty');
+    db.shopName = name;
+    saveData();
+    showToast('Shop name updated');
+    renderAll();
+  }
+
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `mahaveer-khata-backup-${todayISO()}.json`;
+    a.click();
+    showToast('Backup downloaded');
+  }
+
+  function importBackup(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (!Array.isArray(parsed.tolas) || !Array.isArray(parsed.customers)) throw new Error('Invalid file');
+        db = parsed;
+        saveData();
+        closeModal('settingsModal');
+        showToast('Backup restored!');
+        renderAll();
+      } catch (err) {
+        showToast('Invalid backup file');
+      }
+    };
+    reader.readAsText(file);
+  }
+
+  function resetAllData() {
+    showConfirm('Reset ALL data to blank? Export a backup first!', () => {
+      db = { shopName: db.shopName, syncUrl: db.syncUrl, tolas: [], customers: [] };
+      state.view = 'MASTER';
+      state.activeTolaId = null;
+      state.activeCustomerId = null;
+      saveData();
+      closeModal('settingsModal');
+      showToast('All data cleared');
+      renderAll();
+    }, 'Reset All Data', 'Reset');
+  }
+
+  async function saveAndSync() {
+    db.syncUrl = document.getElementById('settingSyncUrl').value.trim();
+    saveData(true);
+    renderAll();
+    if (!db.syncUrl) return showToast('Offline mode active');
+    await pushToSheet(false);
+  }
+
+  async function pushToSheet(silent = false) {
+    if (!db.syncUrl) return;
+    try {
+      await fetch(db.syncUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify(db)
+      });
+      if (!silent) showToast('Synced to Google Sheet + Drive!');
+    } catch (e) {
+      if (!silent) showToast('Sync failed (check URL / internet)');
+    }
+  }
+
+  async function pullFromSheet() {
+    const url = document.getElementById('settingSyncUrl').value.trim() || db.syncUrl;
+    if (!url) return showToast('Paste Web App URL first');
+    try {
+      const res = await fetch(url);
+      const data = await res.json();
+      if (data && Array.isArray(data.tolas) && Array.isArray(data.customers)) {
+        data.syncUrl = url;
+        db = data;
+        saveData(true);
+        showToast('Latest data loaded!');
+        renderAll();
+      } else {
+        showToast('Sheet is empty');
+      }
+    } catch (e) {
+      showToast('Pull failed (check URL)');
+    }
+  }
+
+  function copyAppsScriptCode() {
+    const code = `function doGet() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('KhataData') || ss.insertSheet('KhataData');
+  var val = sh.getRange('A1').getValue();
+  return ContentService.createTextOutput(val || '{}').setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName('KhataData') || ss.insertSheet('KhataData');
+  var data = JSON.parse(e.postData.contents);
+
+  // Auto-save any new base64 photos permanently into Google Drive
+  var folderName = 'Mahaveer Khata Photos';
+  var folders = DriveApp.getFoldersByName(folderName);
+  var folder = folders.hasNext() ? folders.next() : DriveApp.createFolder(folderName);
+
+  if (data.customers && Array.isArray(data.customers)) {
+    data.customers.forEach(function(c) {
+      if (!c.entries) return;
+      c.entries.forEach(function(en) {
+        if (en.photo && en.photo.indexOf('data:image') === 0) {
+          var parts = en.photo.split(',');
+          var contentType = parts[0].match(/:(.*?);/)[1] || 'image/jpeg';
+          var bytes = Utilities.base64Decode(parts[1]);
+          var fileName = (c.name || 'cust') + '_' + (en.id || Date.now()) + '.jpg';
+          var blob = Utilities.newBlob(bytes, contentType, fileName);
+          var file = folder.createFile(blob);
+          file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+          en.photo = 'https://drive.google.com/uc?export=view&id=' + file.getId();
+        }
+      });
+    });
+  }
+
+  sh.getRange('A1').setValue(JSON.stringify(data));
+  return ContentService.createTextOutput('OK');
+}`;
+    const ta = document.createElement('textarea');
+    ta.value = code;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast('Apps Script (with Drive Photos) copied!');
+  }
+
+  renderAll();
+</script>
+</body>
+</html>
